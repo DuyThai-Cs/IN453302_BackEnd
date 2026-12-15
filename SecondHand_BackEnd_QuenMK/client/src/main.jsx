@@ -3,19 +3,10 @@ import { createRoot } from 'react-dom/client'
 import QRCode from 'qrcode'
 import { useStore, api, run, vnd } from './store'
 import './index.css'
+import { btn, ghost, box, field, STATUS } from './ui'
+import { useLoad } from './useLoad'
+import { Profile, OrderDetail, ReviewForm, Admin } from './pages'
 
-const btn = 'rounded-xl bg-sky-600 px-5 py-2.5 font-semibold text-white hover:bg-sky-700'
-const ghost = 'text-slate-900 rounded-xl border border-sky-200 bg-white px-4 py-2 hover:border-sky-500'
-const box = 'rounded-2xl border border-sky-100 bg-white p-5'
-const field = 'w-full rounded-xl border border-sky-200 bg-white px-4 py-2.5 outline-sky-500'
-const STATUS = { pending_payment: 'Chờ thanh toán', paid: 'Đã thanh toán', shipping: 'Đang giao', completed: 'Hoàn tất', cancelled: 'Đã hủy' }
-
-function useLoad(path, key) {
-  const [data, set] = useState(null)
-  const load = () => run(async () => set(await api(path)))
-  useEffect(() => { load() }, [path, key])
-  return [data, load]
-}
 const Photo = ({ p }) => (
   <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-sky-100 grid place-items-center text-6xl">
     {p.image_url ? <img src={p.image_url} alt={p.name} className="h-full w-full object-cover" /> : '🛍️'}
@@ -82,7 +73,7 @@ function Shop() {
 
 function Product({ id }) {
   const [p] = useLoad('products/' + id)
-  const [reviews] = useLoad(`products/${id}/reviews`)
+  const [reviews, reload] = useLoad(`products/${id}/reviews`)
   const role = useStore(s => s.role)
   if (!p) return null
   return <div className="grid gap-8 md:grid-cols-2">
@@ -96,7 +87,7 @@ function Product({ id }) {
       <h2 className="pt-4 text-xl font-bold">Đánh giá</h2>
       {reviews?.map(r => <div key={r.review_id} className={box}><b>{r.full_name}</b> {'★'.repeat(r.rating)}<p>{r.comment}</p></div>)}
       {reviews && !reviews.length && <p className="text-slate-500">Chưa có đánh giá.</p>}
-      <a className="text-sky-700 underline" href={'/classic.html#/product/' + id}>Viết đánh giá</a>
+      {role === 'customer' && <ReviewForm id={id} onDone={reload} />}
     </div>
   </div>
 }
@@ -167,7 +158,7 @@ function Orders() {
   const cancel = (id) => run(async () => { await api(`orders/${id}/cancel`, { method: 'POST' }); reload() })
   return <div className="space-y-3"><h1 className="text-2xl font-bold">Đơn hàng của tôi</h1>
     {list?.map(o => <div key={o.order_id} className={box + ' flex flex-wrap items-center justify-between gap-3'}>
-      <div><a href={'/classic.html#/order/' + o.order_id} className="font-bold underline">{o.order_code}</a><p className="text-slate-500">{STATUS[o.order_status]}, {vnd(o.total_amount)}</p></div>
+      <div><a href={'#/order/' + o.order_id} className="font-bold underline">{o.order_code}</a><p className="text-slate-500">{STATUS[o.order_status]}, {vnd(o.total_amount)}</p></div>
       {o.order_status === 'pending_payment' && <div className="flex gap-2"><button className={ghost} onClick={() => cancel(o.order_id)}>Hủy đơn</button><button className={btn} onClick={() => payNow(o)}>Thanh toán</button></div>}
     </div>)}
     {list && !list.length && <p className="text-slate-500">Bạn chưa có đơn hàng nào.</p>}
@@ -203,16 +194,18 @@ function App() {
   const { token, role, name, msg, pay, logout } = useStore()
   const [, page, id] = hash.split('/')
   const customer = role === 'customer'
-  const home = !['p', 'login', 'cart', 'orders'].includes(page)
+  const home = !['p', 'login', 'cart', 'orders', 'order', 'profile', 'admin'].includes(page)
   const view = page === 'p' ? <Product key={id} id={id} /> : page === 'login' && !token ? <Login />
+    : page === 'profile' && token ? <Profile />
+    : page === 'order' && token ? <OrderDetail key={id} id={id} /> : page === 'admin' && role === 'admin' ? <Admin tab={id} />
     : page === 'cart' && customer ? <Cart /> : page === 'orders' && customer ? <Orders /> : <Shop />
   return <>
     <header className={home ? 'absolute inset-x-0 top-0 z-10 border-b border-white/10 text-white' : 'sticky top-0 z-10 border-b border-sky-100 bg-white/90 backdrop-blur'}>
       <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-4">
         <a href="#/" className="mr-auto text-xl font-extrabold">♻️ Secondhand MTK</a>
         {customer && <><a href="#/cart">Giỏ hàng</a><a href="#/orders">Đơn hàng</a></>}
-        {role === 'admin' && <a href="/classic.html#/admin">Quản trị</a>}
-        {token ? <><a href="/classic.html#/profile">{name}</a><button className={ghost} onClick={logout}>Đăng xuất</button></> : <a href="#/login" className={btn}>Đăng nhập</a>}
+        {role === 'admin' && <a href="#/admin">Quản trị</a>}
+        {token ? <><a href="#/profile">{name}</a><button className={ghost} onClick={logout}>Đăng xuất</button></> : <a href="#/login" className={btn}>Đăng nhập</a>}
       </nav>
     </header>
     <main className={home ? '' : 'mx-auto max-w-6xl px-4 py-8'}>{view}</main>
