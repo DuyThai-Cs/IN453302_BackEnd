@@ -1,7 +1,7 @@
+using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
-
 namespace MtkApi;
 
 public class EmailService(IConfiguration cfg)
