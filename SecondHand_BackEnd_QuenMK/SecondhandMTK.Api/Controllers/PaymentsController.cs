@@ -62,6 +62,12 @@ public class PaymentsController(Db db, QrService qr, IConfiguration cfg) : Contr
             return StatusCode(410, new { message = "Mã QR đã hết hạn, vui lòng tạo mã mới" });
         }
 
+        // Khóa đơn + sản phẩm: chặn trả tiền cho đơn đã hủy hoặc món đã bán cho người khác
+        var orderStatus = await c.ExecuteScalarAsync<string>("SELECT order_status FROM orders WHERE order_id=@orderId FOR UPDATE", new { orderId }, tx);
+        if (orderStatus != "pending_payment") return Conflict(new { message = "Đơn không còn ở trạng thái chờ thanh toán" });
+        var stock = await c.QueryAsync<string>("SELECT status FROM products WHERE product_id IN (SELECT product_id FROM order_items WHERE order_id=@orderId) ORDER BY product_id FOR UPDATE", new { orderId }, tx);
+        if (stock.Any(s => s != "còn hàng")) return Conflict(new { message = "Sản phẩm trong đơn đã bán cho người khác" });
+
         await c.ExecuteAsync("UPDATE qr_payments SET status='paid', paid_at=NOW() WHERE qr_payment_id=@id", new { id = p["qr_payment_id"] }, tx);
         await c.ExecuteAsync("UPDATE orders SET order_status='paid' WHERE order_id=@orderId AND order_status='pending_payment'", new { orderId }, tx);
         // Đồ 2hand thường chỉ có 1 món -> bán xong chuyển 'hết hàng' (bỏ dòng này nếu shop có nhiều tồn kho)

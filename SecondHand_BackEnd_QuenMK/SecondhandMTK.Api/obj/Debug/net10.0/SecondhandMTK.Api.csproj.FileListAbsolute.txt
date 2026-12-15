@@ -87,8 +87,6 @@ D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api
 D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
 D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
 D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\scopedcss\bundle\SecondhandMTK.Api.styles.css
-D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\compressed\pu8k0g4hx6-{0}-aw8g9x5hof-aw8g9x5hof.gz
-D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\compressed\osaw4wei29-{0}-3456vnc1cb-3456vnc1cb.gz
 D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\compressed\5tn5awkrks-{0}-h2kofxik2t-h2kofxik2t.gz
 D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\staticwebassets.build.json
 D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\staticwebassets.build.json.cache
@@ -101,4 +99,10 @@ D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api
 D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\SecondhandMTK.Api.pdb
 D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\SecondhandMTK.Api.genruntimeconfig.cache
 D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\ref\SecondhandMTK.Api.dll
-D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\bin\Debug\net10.0\MimeKit.Core.dll
+D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\compressed\84j3sbbuql-{0}-j01751dk20-j01751dk20.gz
+D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\compressed\d3zrwm7opg-{0}-9fiy9wbrau-9fiy9wbrau.gz
+D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\compressed\4ozpzrcm10-{0}-rxr30kixzh-rxr30kixzh.gz
+D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\compressed\pu8k0g4hx6-{0}-98mygs13ih-98mygs13ih.gz
+D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\obj\Debug\net10.0\compressed\osaw4wei29-{0}-elk7ghyhqd-elk7ghyhqd.gz
+D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\bin\Debug\net10.0\BouncyCastle.Cryptography.dll
+D:\hk1-2627\BACKEND\IN453302_BackEnd\SecondHand_BackEnd_QuenMK\SecondhandMTK.Api\bin\Debug\net10.0\MimeKit.dll

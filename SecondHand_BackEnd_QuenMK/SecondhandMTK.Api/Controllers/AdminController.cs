@@ -29,13 +29,21 @@ public class AdminController(Db db) : ControllerBase
     {
         if (r.Status is not ("shipping" or "completed" or "cancelled"))
             return BadRequest(new { message = "Chỉ đặt được: shipping | completed | cancelled" });
-        using var c = db.Create();
+        using var c = db.Create(); await c.OpenAsync();
+        using var tx = await c.BeginTransactionAsync();
+        var current = await c.ExecuteScalarAsync<string?>("SELECT order_status FROM orders WHERE order_id=@id FOR UPDATE", new { id }, tx);
         // shipping/completed yêu cầu đã thanh toán; cancelled chỉ với đơn chưa hoàn tất
-        var n = await c.ExecuteAsync(
-            @"UPDATE orders SET order_status=@s WHERE order_id=@id AND
-              ((@s IN ('shipping','completed') AND order_status IN ('paid','shipping'))
-               OR (@s='cancelled' AND order_status IN ('pending_payment','paid')))", new { s = r.Status, id });
-        return n == 0 ? Conflict(new { message = "Chuyển trạng thái không hợp lệ" }) : Ok(new { message = "Đã cập nhật" });
+        var allowed = r.Status == "cancelled" ? current is "pending_payment" or "paid" : current is "paid" or "shipping";
+        if (!allowed) return Conflict(new { message = "Chuyển trạng thái không hợp lệ" });
+        await c.ExecuteAsync("UPDATE orders SET order_status=@s WHERE order_id=@id", new { s = r.Status, id }, tx);
+        if (r.Status == "cancelled")
+        {
+            await c.ExecuteAsync("UPDATE qr_payments SET status='failed' WHERE order_id=@id AND status='pending'", new { id }, tx);
+            if (current == "paid")   // trả hàng về kho
+                await c.ExecuteAsync("UPDATE products SET status='còn hàng' WHERE product_id IN (SELECT product_id FROM order_items WHERE order_id=@id)", new { id }, tx);
+        }
+        await tx.CommitAsync();
+        return Ok(new { message = "Đã cập nhật" });
     }
 
     // ---- Hóa đơn ----

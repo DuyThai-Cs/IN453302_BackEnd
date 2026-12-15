@@ -1,7 +1,7 @@
-# Secondhand MTK — Backend (ASP.NET Core 8 + PostgreSQL)
+# Secondhand MTK — Backend (ASP.NET Core 10 + PostgreSQL)
 
 ## Chạy
-1. Tạo DB `secondhand_mtk` trong PostgreSQL, chạy `database2hmtk.sql`.
+1. Tạo DB `SecondHand_BackEnd` (trùng `ConnectionStrings`) trong PostgreSQL, chạy `database2hmtk.sql`.
 2. Sửa `ConnectionStrings:Default` + 3 khóa bí mật trong `appsettings.json`.
 3. `dotnet run` → mở `/swagger`.
 4. Môi trường Development tự đặt lại mật khẩu 2 tài khoản mẫu:

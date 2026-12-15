@@ -121,7 +121,11 @@ SELECT
     qp.status AS qr_status,
     qp.expires_at AS qr_expires_at
 FROM orders o
-LEFT JOIN qr_payments qp ON qp.order_id = o.order_id;
+LEFT JOIN LATERAL (
+    SELECT status, expires_at FROM qr_payments
+    WHERE order_id = o.order_id
+    ORDER BY qr_payment_id DESC LIMIT 1
+) qp ON TRUE;
 
 -- =============================================
 -- 2. DỮ LIỆU MẪU (DANH MỤC, SẢN PHẨM & TÀI KHOẢN)
@@ -178,14 +182,15 @@ END
 $$;
 
 -- Phân quyền cho role_admin_mtk
-GRANT CONNECT ON DATABASE secondhand_mtk TO role_admin_mtk;
+DO $$ BEGIN
+    EXECUTE format('GRANT CONNECT ON DATABASE %I TO role_admin_mtk, role_customer_mtk', current_database());
+END $$;
 GRANT USAGE ON SCHEMA public TO role_admin_mtk;
 GRANT SELECT, INSERT, UPDATE, DELETE ON products, categories, orders, order_items, qr_payments, reviews TO role_admin_mtk;
 GRANT SELECT ON users, vw_admin_invoice_summary TO role_admin_mtk;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO role_admin_mtk;
 
 -- Phân quyền cho role_customer_mtk
-GRANT CONNECT ON DATABASE secondhand_mtk TO role_customer_mtk;
 GRANT USAGE ON SCHEMA public TO role_customer_mtk;
 GRANT SELECT ON categories, products TO role_customer_mtk;
 GRANT SELECT, INSERT, UPDATE, DELETE ON cart_items TO role_customer_mtk;
