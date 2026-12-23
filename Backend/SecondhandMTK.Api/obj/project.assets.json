@@ -981,26 +981,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Quy Thai_2006\\.nuget\\packages\\": {},
-    "D:\\KHAC\\New folder\\Offline Packages": {},
+    "C:\\Users\\my pc\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\hk1-2627\\BACKEND\\IN453302_BackEnd\\Backend\\SecondhandMTK.Api\\SecondhandMTK.Api.csproj",
+      "projectUniqueName": "C:\\Users\\my pc\\Downloads\\IN453302_BackEnd\\Backend\\SecondhandMTK.Api\\SecondhandMTK.Api.csproj",
       "projectName": "SecondhandMTK.Api",
-      "projectPath": "D:\\hk1-2627\\BACKEND\\IN453302_BackEnd\\Backend\\SecondhandMTK.Api\\SecondhandMTK.Api.csproj",
-      "packagesPath": "C:\\Users\\Quy Thai_2006\\.nuget\\packages\\",
-      "outputPath": "D:\\hk1-2627\\BACKEND\\IN453302_BackEnd\\Backend\\SecondhandMTK.Api\\obj\\",
+      "projectPath": "C:\\Users\\my pc\\Downloads\\IN453302_BackEnd\\Backend\\SecondhandMTK.Api\\SecondhandMTK.Api.csproj",
+      "packagesPath": "C:\\Users\\my pc\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\my pc\\Downloads\\IN453302_BackEnd\\Backend\\SecondhandMTK.Api\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "D:\\KHAC\\New folder\\Offline Packages",
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Quy Thai_2006\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\DevExpress 25.2.config",
+        "C:\\Users\\my pc\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -1009,7 +1006,6 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -1080,7 +1076,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
