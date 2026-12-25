@@ -72,3 +72,13 @@ export async function api(path, { method = 'GET', body, headers } = {}) {
 
 export const run = (fn) => fn().catch((e) => useStore.getState().toast(e.message))
 export const vnd = (n) => Number(n || 0).toLocaleString('vi-VN') + ' đ'
+
+export async function buyNow(id) {
+  const { token, refreshCartCount } = useStore.getState()
+  if (!token) return (location.hash = '#/login')
+  await run(async () => {
+    await api('cart', { method: 'POST', body: { productId: id, quantity: 1 } })
+    refreshCartCount()
+    location.hash = '#/cart'
+  })
+}
