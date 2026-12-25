@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import QRCode from 'qrcode'
-import { useStore, api, run, vnd } from './store'
+import { useStore, api, run, vnd, buyNow } from './store'
 import './index.css'
 import { btn, btnAccent, ghost, box, field, STATUS } from './ui'
 import { useLoad } from './useLoad'
@@ -97,6 +97,9 @@ function Product({ id }) {
           ) : (
             role !== 'admin' && (
               <div className="flex flex-wrap gap-3 pt-1">
+                <button className={btn + ' flex-1 py-3.5 text-base'} onClick={() => buyNow(p.product_id)}>
+                  Mua hàng
+                </button>
                 <button className={btnAccent + ' flex-1 py-3.5 text-base'} onClick={() => addCart(p.product_id)}>
                   Thêm vào giỏ hàng
                 </button>

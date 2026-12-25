@@ -1,4 +1,4 @@
-import { vnd } from '../store'
+import { vnd, buyNow, useStore } from '../store'
 
 const SWATCH_PALETTES = [
   ['#1C2536', '#475569', '#D6D3D1'],
@@ -7,6 +7,7 @@ const SWATCH_PALETTES = [
 ]
 
 export function ProductCard({ p, compact = false }) {
+  const role = useStore((s) => s.role)
   const available = p.status === 'còn hàng'
   const swatches = SWATCH_PALETTES[p.product_id % SWATCH_PALETTES.length]
   const hasRating = Number(p.review_count || 0) > 0
@@ -85,6 +86,20 @@ export function ProductCard({ p, compact = false }) {
           </div>
           <span className="text-[11px] text-slate-400">{p.sku}</span>
         </div>
+
+        {available && role !== 'admin' && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              buyNow(p.product_id)
+            }}
+            className="mt-2 w-full rounded-full bg-[#1C2536] py-2 text-xs font-bold text-white transition hover:bg-[#2f3d57]"
+          >
+            Mua hàng
+          </button>
+        )}
       </div>
     </a>
   )

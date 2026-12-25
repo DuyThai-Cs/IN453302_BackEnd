@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import QRCode from 'qrcode'
-import { useStore, api, run, vnd } from './store'
+import { useStore, api, run, vnd, buyNow } from './store'
 import './index.css'
 import { btn, ghost, box, field, STATUS } from './ui'
 import { useLoad } from './useLoad'
@@ -61,6 +61,19 @@ function Shop() {
         <h3 className="mt-3 font-medium">{p.name}</h3>
         <p className="font-bold text-sky-700">{vnd(p.price)}</p>
         <p className="text-sm text-slate-500">{p.status === 'còn hàng' ? p.condition_note : 'Hết hàng'}</p>
+        {p.status === 'còn hàng' && (
+          <button
+            type="button"
+            className={btn + ' mt-2 w-full text-sm'}
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              buyNow(p.product_id)
+            }}
+          >
+            Mua hàng
+          </button>
+        )}
       </a>)}
     </div>
     {d && !d.items.length && <p className="text-slate-500">Không tìm thấy sản phẩm, hãy thử từ khóa khác.</p>}
@@ -83,7 +96,12 @@ function Product({ id }) {
       <p className="text-3xl font-extrabold text-sky-700">{vnd(p.price)}</p>
       <p className="text-slate-500">Độ mới {p.condition_note || 'chưa rõ'}, mã {p.sku}</p>
       <p>{p.description}</p>
-      {p.status !== 'còn hàng' ? <p className="font-semibold text-rose-600">Hết hàng</p> : role !== 'admin' && <button className={btn} onClick={() => addCart(p.product_id)}>Thêm vào giỏ</button>}
+      {p.status !== 'còn hàng' ? <p className="font-semibold text-rose-600">Hết hàng</p> : role !== 'admin' && (
+        <div className="flex flex-wrap gap-3">
+          <button className={btn} onClick={() => buyNow(p.product_id)}>Mua hàng</button>
+          <button className={ghost} onClick={() => addCart(p.product_id)}>Thêm vào giỏ</button>
+        </div>
+      )}
       <h2 className="pt-4 text-xl font-bold">Đánh giá</h2>
       {reviews?.map(r => <div key={r.review_id} className={box}><b>{r.full_name}</b> {'★'.repeat(r.rating)}<p>{r.comment}</p></div>)}
       {reviews && !reviews.length && <p className="text-slate-500">Chưa có đánh giá.</p>}
