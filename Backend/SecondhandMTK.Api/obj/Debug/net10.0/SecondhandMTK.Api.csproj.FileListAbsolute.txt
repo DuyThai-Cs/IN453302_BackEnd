@@ -58,4 +58,6 @@ D:\hk1-2627\BACKEND\IN453302_BackEnd\Backend\SecondhandMTK.Api\obj\Debug\net10.0
 D:\hk1-2627\BACKEND\IN453302_BackEnd\Backend\SecondhandMTK.Api\obj\Debug\net10.0\ref\SecondhandMTK.Api.dll
 D:\hk1-2627\BACKEND\IN453302_BackEnd\Backend\SecondhandMTK.Api\obj\Debug\net10.0\compressed\1b4ay2cpft-{0}-v0a0nmbbad-v0a0nmbbad.gz
 D:\hk1-2627\BACKEND\IN453302_BackEnd\Backend\SecondhandMTK.Api\obj\Debug\net10.0\compressed\uwqrz88ghn-{0}-6oaimy8hd7-6oaimy8hd7.gz
-D:\hk1-2627\BACKEND\IN453302_BackEnd\Backend\SecondhandMTK.Api\obj\Debug\net10.0\compressed\osaw4wei29-{0}-sc3cq3wimi-sc3cq3wimi.gz
+D:\hk1-2627\BACKEND\IN453302_BackEnd\Backend\SecondhandMTK.Api\obj\Debug\net10.0\compressed\edaje2whlc-{0}-8wfjiql0m0-8wfjiql0m0.gz
+D:\hk1-2627\BACKEND\IN453302_BackEnd\Backend\SecondhandMTK.Api\obj\Debug\net10.0\compressed\lndcwmvipd-{0}-az8zfswq8p-az8zfswq8p.gz
+D:\hk1-2627\BACKEND\IN453302_BackEnd\Backend\SecondhandMTK.Api\obj\Debug\net10.0\compressed\osaw4wei29-{0}-56dkooc36i-56dkooc36i.gz
