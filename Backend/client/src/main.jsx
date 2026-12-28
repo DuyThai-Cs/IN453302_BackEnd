@@ -537,6 +537,24 @@ function App() {
       <Shop />
     )
 
+  const isAdminView = page === 'admin' && role === 'admin'
+
+  if (isAdminView) {
+    return (
+      <>
+        <Admin tab={id} />
+        {msg && (
+          <div
+            role="status"
+            className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-xl"
+          >
+            {msg}
+          </div>
+        )}
+      </>
+    )
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-900">
       <Header onNavigateHome={navigateHomeAndScroll} />
