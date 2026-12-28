@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SecondhandMTK.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+32a8dfee8256b75558d381bfe4b8d0f3786207c6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ee683108106197e68653b62598ac0500bf44cd60")]
 [assembly: System.Reflection.AssemblyProductAttribute("SecondhandMTK.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SecondhandMTK.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
